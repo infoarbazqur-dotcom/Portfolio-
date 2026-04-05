@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nurain Ansari – Senior Auto Painter | Dubai UAE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD700;--gold2:#FFA500;--dark:#060606;--dark2:#0e0e0e;--dark3:#161616;--teal:#00c9b1;--white:#f0f0f0;--gray:#666;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--white);font-family:'Exo 2',sans-serif;overflow-x:hidden;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.9s ease,visibility 0.9s;}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-ring{width:72px;height:72px;border:3px solid rgba(255,215,0,0.15);border-top-color:var(--gold);border-radius:50%;animation:spin 0.9s linear infinite;margin-bottom:20px;}
+.ld-txt{font-family:'Bebas Neue';font-size:18px;letter-spacing:8px;color:var(--gold);animation:blink 1.4s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* PARTICLES */
+#pc{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* CURSOR */
+@media(pointer:fine){
+.cur{width:20px;height:20px;border:2px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9997;transition:border-color .2s,transform .15s;transform:translate(-50%,-50%);}
+.cdot{width:5px;height:5px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);}
+}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:13px 48px;background:rgba(6,6,6,0.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,215,0,0.1);animation:slideDown .9s ease both;}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.nav-logo{font-family:'Bebas Neue';font-size:24px;color:var(--gold);letter-spacing:4px;}
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{color:#aaa;text-decoration:none;font-family:'Rajdhani';font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.ham span{display:block;width:24px;height:2px;background:var(--gold);border-radius:2px;transition:all .3s;}
+.mmenu{display:none;position:fixed;top:52px;left:0;right:0;background:rgba(4,4,4,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,215,0,0.1);padding:16px 24px;flex-direction:column;z-index:499;}
+.mmenu.open{display:flex;}
+.mmenu a{color:#ccc;text-decoration:none;font-family:'Rajdhani';font-weight:700;font-size:15px;letter-spacing:3px;text-transform:uppercase;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.05);transition:color .2s;}
+.mmenu a:hover{color:var(--gold);}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1;}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,215,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,0.03) 1px,transparent 1px);background-size:55px 55px;animation:gm 20s linear infinite;}
+@keyframes gm{from{transform:translateY(0);}to{transform:translateY(55px);}}
+.h-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,215,0,0.07) 0%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:gp 4s ease-in-out infinite;}
+@keyframes gp{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.2);}}
+.h-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px;}
+.av-wrap{position:relative;width:155px;height:155px;animation:avPop 1s .4s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes avPop{from{transform:scale(.2) rotate(-15deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.av-r1{position:absolute;inset:-9px;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold);border-right-color:var(--gold);animation:spin 2.6s linear infinite;}
+.av-r2{position:absolute;inset:-19px;border-radius:50%;border:2px solid transparent;border-bottom-color:var(--teal);border-left-color:var(--teal);animation:spin 5s linear infinite reverse;}
+.av-r3{position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(255,215,0,0.15);animation:spin 9s linear infinite;}
+.av-ph{width:155px;height:155px;border-radius:50%;background:linear-gradient(135deg,#1a1a1a,#252525);border:4px solid rgba(255,215,0,0.4);display:flex;align-items:center;justify-content:center;font-size:60px;}
+.h-tag{font-family:'Rajdhani';font-size:12px;letter-spacing:5px;color:var(--teal);text-transform:uppercase;animation:fu .8s .8s both;}
+.h-name{font-family:'Bebas Neue';font-size:clamp(52px,11vw,115px);line-height:.88;letter-spacing:5px;animation:fu .9s 1s both;}
+.h-name span{color:var(--gold);}
+.h-title{font-family:'Rajdhani';font-size:clamp(13px,3vw,19px);font-weight:600;letter-spacing:3px;color:var(--gray);text-transform:uppercase;animation:fu .8s 1.2s both;}
+.h-ln{width:65px;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));animation:fu .8s 1.3s both;}
+.h-loc{font-size:13px;color:var(--gray);display:flex;align-items:center;gap:7px;animation:fu .8s 1.4s both;}
+.h-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fu .8s 1.6s both;}
+.bp{padding:12px 30px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060606;font-family:'Rajdhani';font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .2s,box-shadow .3s;text-decoration:none;display:inline-block;}
+.bp:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(255,215,0,.45);}
+.bo{padding:12px 30px;background:transparent;color:var(--teal);font-family:'Rajdhani';font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:2px solid var(--teal);cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:all .3s;text-decoration:none;display:inline-block;}
+.bo:hover{background:var(--teal);color:#060606;transform:translateY(-4px);}
+.sci{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fu 1s 2s both;color:var(--gray);font-size:10px;letter-spacing:3px;text-transform:uppercase;}
+.sb{width:2px;height:42px;background:linear-gradient(var(--gold),transparent);animation:sa 2s ease-in-out infinite;}
+@keyframes sa{0%,100%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(.35);opacity:.2;}}
+@keyframes fu{from{transform:translateY(42px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* STATS */
+#stats{background:#0a0a0a;border-top:1px solid rgba(255,215,0,.07);border-bottom:1px solid rgba(255,215,0,.07);padding:48px 20px;display:flex;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.si{text-align:center;padding:14px 44px;border-right:1px solid rgba(255,255,255,.06);}
+.si:last-child{border-right:none;}
+.sn{font-family:'Bebas Neue';font-size:56px;color:var(--gold);line-height:1;}
+.sl{font-family:'Rajdhani';font-size:11px;letter-spacing:3px;color:var(--gray);text-transform:uppercase;margin-top:3px;}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;padding:85px 48px;}
+.si2{max-width:1280px;margin:0 auto;}
+.slbl{font-family:'Rajdhani';font-size:11px;letter-spacing:5px;color:var(--teal);text-transform:uppercase;margin-bottom:9px;}
+.sttl{font-family:'Bebas Neue';font-size:clamp(36px,5.5vw,66px);letter-spacing:3px;line-height:1;margin-bottom:12px;}
+.sttl span{color:var(--gold);}
+.sline{width:52px;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));margin-bottom:46px;}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(55px);transition:opacity .85s ease,transform .85s ease;}
+.rv.v{opacity:1;transform:translateY(0);}
+.rl{opacity:0;transform:translateX(-55px);transition:opacity .85s ease,transform .85s ease;}
+.rl.v{opacity:1;transform:translateX(0);}
+.rr{opacity:0;transform:translateX(55px);transition:opacity .85s ease,transform .85s ease;}
+.rr.v{opacity:1;transform:translateX(0);}
+
+/* ABOUT */
+#about{background:var(--dark2);}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.at p{color:#999;line-height:1.85;font-size:14px;margin-bottom:16px;}
+.ir{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:center;}
+.ik{font-family:'Rajdhani';font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);min-width:120px;}
+.iv{color:#ccc;font-size:13px;}
+.sklbl{font-family:'Rajdhani';font-size:11px;letter-spacing:4px;color:var(--teal);text-transform:uppercase;margin-bottom:22px;}
+.skb{margin-bottom:20px;}
+.sktop{display:flex;justify-content:space-between;margin-bottom:6px;}
+.skn{font-family:'Rajdhani';font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+.skp{color:var(--gold);font-size:12px;font-weight:700;}
+.bbg{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.bf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width 1.6s ease;}
+
+/* EXPERIENCE */
+#exp{background:var(--dark);}
+.tl{position:relative;}
+.tl::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--teal) 70%,transparent);}
+.ec{display:flex;gap:32px;margin-bottom:40px;padding-left:50px;position:relative;}
+.edot{position:absolute;left:11px;top:20px;width:15px;height:15px;border-radius:50%;border:3px solid var(--dark);z-index:2;}
+.ebox{flex:1;background:rgba(255,255,255,.022);border:1px solid rgba(255,215,0,.09);border-left:3px solid var(--gold);padding:24px 26px;border-radius:0 6px 6px 0;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.ebox:hover{transform:translateX(7px);border-left-color:var(--teal);box-shadow:0 10px 44px rgba(0,201,177,.1);}
+.ehd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;flex-wrap:wrap;gap:8px;}
+.erole{font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;}
+.eper{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.22);padding:3px 10px;font-family:'Rajdhani';font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);border-radius:2px;white-space:nowrap;}
+.eco{font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--teal);letter-spacing:1px;margin-bottom:12px;}
+.eli{list-style:none;}
+.eli li{color:#888;font-size:13px;line-height:1.7;padding:3px 0 3px 16px;position:relative;}
+.eli li::before{content:'▸';position:absolute;left:0;color:var(--gold);}
+
+/* ══════════════════════════════
+   CAR PHOTO SLIDER SECTION
+══════════════════════════════ */
+#luxury{background:#050505;overflow:hidden;padding:85px 0;}
+.lx-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.lx-head{text-align:center;margin-bottom:50px;}
+
+/* Big photo slider */
+.cslider{position:relative;width:100%;height:480px;overflow:hidden;border-radius:2px;}
+.cslider::before,.cslider::after{content:'';position:absolute;top:0;bottom:0;width:140px;z-index:10;pointer-events:none;}
+.cslider::before{left:0;background:linear-gradient(90deg,#050505,transparent);}
+.cslider::after{right:0;background:linear-gradient(-90deg,#050505,transparent);}
+
+.cslide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease,transform .7s ease;transform:scale(1.04);}
+.cslide.active{opacity:1;transform:scale(1);z-index:5;}
+.cslide.exit-l{opacity:0;transform:translateX(-6%) scale(.97);z-index:4;}
+.cslide.exit-r{opacity:0;transform:translateX(6%) scale(.97);z-index:4;}
+
+/* Blurred background fill */
+.cs-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(22px) brightness(.35) saturate(1.3);transform:scale(1.1);}
+/* Sharp car photo */
+.cs-img-wrap{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.cs-img{max-width:82%;max-height:88%;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.7));animation:imgFloat 4s ease-in-out infinite;transition:opacity .5s;}
+.cslide.active .cs-img{animation:imgFloat 4s ease-in-out infinite;}
+@keyframes imgFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* Gold glow under car */
+.cs-glow{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:60%;height:28px;background:radial-gradient(ellipse,rgba(255,215,0,.22) 0%,transparent 70%);z-index:3;border-radius:50%;filter:blur(6px);}
+
+/* Bottom info overlay */
+.cs-info{position:absolute;bottom:0;left:0;right:0;z-index:6;padding:28px 36px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;align-items:flex-end;}
+.cs-name{font-family:'Bebas Neue';font-size:clamp(32px,5vw,52px);letter-spacing:4px;line-height:1;}
+.cs-sub{font-family:'Rajdhani';font-size:12px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-top:4px;}
+.cs-country{font-family:'Rajdhani';font-size:13px;color:var(--gray);letter-spacing:1px;}
+.cs-badge{background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,165,0,.1));border:1px solid rgba(255,215,0,.3);padding:8px 18px;border-radius:2px;text-align:right;}
+.cs-badge-num{font-family:'Bebas Neue';font-size:28px;color:var(--gold);line-height:1;}
+.cs-badge-lbl{font-family:'Rajdhani';font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+
+/* Slider controls */
+.sl-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;}
+.sl-arr{width:42px;height:42px;border-radius:50%;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.22);color:var(--gold);font-size:18px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.sl-arr:hover{background:var(--gold);color:#000;}
+.sl-dots{display:flex;gap:7px;}
+.sdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:all .3s;}
+.sdot.a{background:var(--gold);transform:scale(1.4);}
+.sl-num{font-family:'Rajdhani';font-weight:700;font-size:13px;letter-spacing:2px;color:var(--gray);}
+
+/* Thumbnail strip */
+.thumb-strip{display:flex;gap:10px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none;margin-top:10px;}
+.thumb-strip::-webkit-scrollbar{display:none;}
+.th{flex-shrink:0;width:100px;height:62px;border-radius:3px;overflow:hidden;cursor:pointer;border:2px solid rgba(255,255,255,.08);transition:all .3s;position:relative;}
+.th img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .3s;}
+.th.a{border-color:var(--gold);box-shadow:0 0 14px rgba(255,215,0,.35);}
+.th.a img,.th:hover img{filter:brightness(1);}
+.th-lbl{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-family:'Rajdhani';font-size:9px;letter-spacing:1px;color:rgba(255,255,255,.8);text-transform:uppercase;}
+
+/* Logo marquee */
+.lmarq-wrap{overflow:hidden;border-top:1px solid rgba(255,215,0,.07);border-bottom:1px solid rgba(255,215,0,.07);padding:16px 0;margin-top:40px;}
+.lmarq{display:flex;animation:marq 24s linear infinite;gap:0;}
+.lmarq:hover{animation-play-state:paused;}
+.lmit{display:flex;align-items:center;justify-content:center;min-width:155px;height:54px;padding:0 24px;border-right:1px solid rgba(255,255,255,.05);}
+.lmit span{font-family:'Bebas Neue';font-size:15px;letter-spacing:3px;color:rgba(255,255,255,.3);transition:color .3s;cursor:default;}
+.lmit:hover span{color:var(--gold);}
+@keyframes marq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SERVICES */
+#services{background:var(--dark2);}
+.srv-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.sc{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);padding:30px 22px;border-radius:3px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .4s;cursor:default;}
+.sc::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.sc:hover{transform:translateY(-8px);border-color:rgba(255,215,0,.16);box-shadow:0 22px 64px rgba(0,0,0,.5);}
+.sc:hover::before{transform:scaleX(1);}
+.sc-ico{font-size:38px;margin-bottom:16px;display:block;transition:transform .4s;}
+.sc:hover .sc-ico{transform:scale(1.15) rotate(-5deg);}
+.sc-ttl{font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;margin-bottom:9px;}
+.sc-desc{color:#666;font-size:13px;line-height:1.72;}
+
+/* CONTACT */
+#contact{background:var(--dark);}
+.ctg{display:grid;grid-template-columns:1fr 1fr;gap:46px;}
+.ctc{background:rgba(255,255,255,.02);border:1px solid rgba(255,215,0,.09);padding:32px;border-radius:3px;}
+.ctttl{font-family:'Bebas Neue';font-size:24px;letter-spacing:2px;color:var(--gold);margin-bottom:22px;}
+.cti{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.cti:last-child{border-bottom:none;}
+.ctico{width:36px;height:36px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(0,201,177,.12));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ctk{font-family:'Rajdhani';font-size:10px;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:1px;}
+.ctv{color:#ddd;font-size:14px;}
+.ppc{background:linear-gradient(135deg,#10102a,#141435);border:2px solid rgba(255,215,0,.26);border-radius:9px;padding:28px;position:relative;overflow:hidden;}
+.ppc::before{content:'PASSPORT';position:absolute;top:14px;right:-16px;font-family:'Bebas Neue';font-size:65px;color:rgba(255,215,0,.04);letter-spacing:8px;transform:rotate(-90deg);transform-origin:right center;pointer-events:none;}
+
+/* FOOTER */
+footer{background:#040404;border-top:1px solid rgba(255,215,0,.07);padding:34px 24px;text-align:center;position:relative;z-index:1;}
+.ftn{font-family:'Bebas Neue';font-size:42px;letter-spacing:6px;color:rgba(255,255,255,.05);margin-bottom:10px;}
+.ftcp{font-family:'Rajdhani';font-size:12px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;}
+.ftcp span{color:var(--gold);}
+
+/* BG GLOWS */
+.fbg{position:fixed;pointer-events:none;z-index:0;border-radius:50%;}
+.fbg1{width:320px;height:320px;background:radial-gradient(circle,rgba(255,215,0,.035) 0%,transparent 70%);top:18%;right:5%;animation:flt 9s ease-in-out infinite;}
+.fbg2{width:260px;height:260px;background:radial-gradient(circle,rgba(0,201,177,.04) 0%,transparent 70%);bottom:22%;left:3%;animation:flt 7s ease-in-out infinite reverse;}
+@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-26px);}}
+
+/* MOBILE */
+@media(max-width:880px){
+  nav{padding:12px 18px;}
+  .nav-links{display:none;}
+  .ham{display:flex;}
+  .sec{padding:68px 18px;}
+  #luxury{padding:68px 0;}
+  .lx-inner{padding:0 18px;}
+  .cslider{height:260px;}
+  .cslider::before,.cslider::after{width:60px;}
+  .cs-info{padding:16px 18px;}
+  .ag{grid-template-columns:1fr;gap:36px;}
+  .ctg{grid-template-columns:1fr;}
+  #stats{padding:34px 10px;}
+  .si{padding:12px 18px;border-right:none;border-bottom:1px solid rgba(255,255,255,.06);}
+  .si:last-child{border-bottom:none;}
+  .h-btns{flex-direction:column;align-items:center;}
+  .th{width:78px;height:50px;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld-ring"></div><div class="ld-txt">Loading Portfolio...</div></div>
+<canvas id="pc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cdot" id="cdot"></div>
+<div class="fbg fbg1"></div>
+<div class="fbg fbg2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">N·ANSARI</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#luxury">Luxury Cars</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mmenu" id="mm">
+  <a href="#about" onclick="cMM()">About</a>
+  <a href="#exp" onclick="cMM()">Experience</a>
+  <a href="#luxury" onclick="cMM()">Luxury Cars</a>
+  <a href="#services" onclick="cMM()">Services</a>
+  <a href="#contact" onclick="cMM()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-grid"></div>
+  <div class="h-glow"></div>
+  <div class="h-content">
+    <div class="av-wrap">
+      <div class="av-r1"></div><div class="av-r2"></div><div class="av-r3"></div>
+      <div class="av-ph">👨‍🎨</div>
+    </div>
+    <div class="h-tag">Senior Auto Painter · Dubai UAE</div>
+    <h1 class="h-name">NURAIN<br><span>ANSARI</span></h1>
+    <div class="h-title">Luxury Vehicle Paint Specialist</div>
+    <div class="h-ln"></div>
+    <div class="h-loc">📍 Dubai, United Arab Emirates</div>
+    <div class="h-btns">
+      <a href="#exp" class="bp">View Experience</a>
+      <a href="#contact" class="bo">Contact Me</a>
+    </div>
+  </div>
+  <div class="sci"><div class="sb"></div>scroll</div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="si rv"><div class="sn"><span class="cu" data-t="9">0</span>+</div><div class="sl">Years Exp</div></div>
+  <div class="si rv"><div class="sn"><span class="cu" data-t="3">0</span></div><div class="sl">Countries</div></div>
+  <div class="si rv"><div class="sn"><span class="cu" data-t="500">0</span>+</div><div class="sl">Cars Painted</div></div>
+  <div class="si rv"><div class="sn"><span class="cu" data-t="100">0</span>%</div><div class="sl">Quality</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+<div class="si2">
+  <div class="rv"><div class="slbl">Who I Am</div><h2 class="sttl">About <span>Me</span></h2><div class="sline"></div></div>
+  <div class="ag">
+    <div class="rl">
+      <p>A passionate <strong style="color:var(--gold)">Senior Auto Painter</strong> with 9+ years across India and UAE, specializing in flawless finishes on luxury vehicles — Lamborghini, Audi, Mercedes-Benz, Nissan, Land Cruiser, Ford Mustang, Rolls-Royce, Ferrari and more.</p>
+      <p>Expert in peelable coatings, precision color blending, panel matching and complete paint processes. Every car gets treated with the utmost care and professionalism.</p>
+      <p>Based in <strong style="color:var(--teal)">Dubai, UAE</strong> on Employment Visa — available immediately.</p>
+      <div style="margin-top:24px;">
+        <div class="ir"><span class="ik">Date of Birth</span><span class="iv">01 January 1999</span></div>
+        <div class="ir"><span class="ik">Nationality</span><span class="iv">🇮🇳 Indian</span></div>
+        <div class="ir"><span class="ik">Marital Status</span><span class="iv">Married</span></div>
+        <div class="ir"><span class="ik">Languages</span><span class="iv">Arabic · English · Hindi</span></div>
+        <div class="ir"><span class="ik">Education</span><span class="iv">10th Class</span></div>
+        <div class="ir"><span class="ik">Visa</span><span class="iv" style="color:var(--teal)">✅ Employment Visa — UAE</span></div>
+      </div>
+    </div>
+    <div class="rr">
+      <div class="sklbl">Technical Skill Levels</div>
+      <div class="skb"><div class="sktop"><span class="skn">Automotive Painting</span><span class="skp">98%</span></div><div class="bbg"><div class="bf" data-w="98"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Color Blending & Matching</span><span class="skp">95%</span></div><div class="bbg"><div class="bf" data-w="95"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Peelable Paint (PPF)</span><span class="skp">92%</span></div><div class="bbg"><div class="bf" data-w="92"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Surface Prep & Masking</span><span class="skp">97%</span></div><div class="bbg"><div class="bf" data-w="97"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Luxury Vehicle Handling</span><span class="skp">93%</span></div><div class="bbg"><div class="bf" data-w="93"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Safety & PPE Compliance</span><span class="skp">100%</span></div><div class="bbg"><div class="bf" data-w="100"></div></div></div>
+      <div class="skb"><div class="sktop"><span class="skn">Cost Estimation</span><span class="skp">85%</span></div><div class="bbg"><div class="bf" data-w="85"></div></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp" class="sec">
+<div class="si2">
+  <div class="rv"><div class="slbl">Career Journey</div><h2 class="sttl">Work <span>Experience</span></h2><div class="sline"></div></div>
+  <div class="tl">
+    <div class="ec rv">
+      <div class="edot" style="background:var(--gold);box-shadow:0 0 14px var(--gold);"></div>
+      <div class="ebox">
+        <div class="ehd"><div class="erole">Senior Auto Painter</div><div class="eper">4+ YEARS · PRESENT</div></div>
+        <div class="eco">🏢 Auto Werks Car Care LLC — Dubai, UAE</div>
+        <ul class="eli">
+          <li>Senior Auto Painter at Dubai's premier automotive care centre</li>
+          <li>Specialized in Peelable Paint for luxury & exotic vehicles</li>
+          <li>Full respray, touch-up and panel paint on high-value cars</li>
+          <li>Precision color blending for seamless factory-match finish</li>
+          <li>Handling Lamborghini, Ferrari, Rolls Royce, Bentley and ultra-luxury brands</li>
+          <li>Mentoring junior painters and maintaining quality control standards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ec rv">
+      <div class="edot" style="background:var(--teal);box-shadow:0 0 14px var(--teal);"></div>
+      <div class="ebox" style="border-left-color:var(--teal)">
+        <div class="ehd"><div class="erole">Senior Auto Painter</div><div class="eper">2 YEARS</div></div>
+        <div class="eco">🏢 Al Alfiya Autoworks — Sharjah, UAE</div>
+        <ul class="eli">
+          <li>Full-scale paint operations at established Sharjah workshop</li>
+          <li>Luxury car paint restoration and custom color finishes</li>
+          <li>Primer, base coat and clear coat application at premium level</li>
+          <li>Worked on Audi, Mercedes-Benz, BMW, Land Cruiser & high-end SUVs</li>
+          <li>High-precision masking and spray gun operations</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ec rv">
+      <div class="edot" style="background:#444;box-shadow:0 0 10px rgba(100,100,100,.4);"></div>
+      <div class="ebox" style="border-left-color:#333">
+        <div class="ehd"><div class="erole">Auto Painter</div><div class="eper">3 YEARS</div></div>
+        <div class="eco">🏢 Maruti Suzuki Sewa — India</div>
+        <ul class="eli">
+          <li>Professional career start at authorized Maruti Suzuki service centre</li>
+          <li>Factory-standard paint repair and renovation</li>
+          <li>Built foundation in paint mixing, spraying and finishing techniques</li>
+          <li>Maintained high throughput meeting OEM quality benchmarks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LUXURY CARS WITH PHOTOS -->
+<section id="luxury">
+<div class="lx-inner">
+  <div class="rv lx-head">
+    <div class="slbl">Luxury Expertise</div>
+    <h2 class="sttl" style="text-align:center">Cars I've <span>Painted</span></h2>
+    <div class="sline" style="margin:12px auto 14px;"></div>
+    <p style="color:#555;font-size:13px;letter-spacing:1px;text-align:center;">World-class brands handled with precision & passion</p>
+  </div>
+
+  <!-- MAIN PHOTO SLIDER -->
+  <div class="cslider rv" id="cslider">
+
+    <!-- 1. LAMBORGHINI -->
+    <div class="cslide active" data-idx="0">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1000&q=85" alt="Lamborghini" loading="eager">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">LAMBORGHINI</div><div class="cs-sub">🇮🇹 Italian Supercar · Huracan / Urus</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">01</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 2. AUDI -->
+    <div class="cslide" data-idx="1">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1000&q=85" alt="Audi" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">AUDI</div><div class="cs-sub">🇩🇪 German Luxury · R8 / Q8 / A8</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">02</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 3. MERCEDES-BENZ -->
+    <div class="cslide" data-idx="2">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000&q=85" alt="Mercedes-Benz" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">MERCEDES-BENZ</div><div class="cs-sub">🇩🇪 German Luxury · G63 / S-Class / AMG</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">03</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 4. NISSAN -->
+    <div class="cslide" data-idx="3">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=1000&q=85" alt="Nissan" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">NISSAN</div><div class="cs-sub">🇯🇵 Japanese Performance · GT-R / Patrol</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">04</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 5. LAND CRUISER -->
+    <div class="cslide" data-idx="4">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=1000&q=85" alt="Land Cruiser" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">LAND CRUISER</div><div class="cs-sub">🇯🇵 Toyota · LC300 / LC200 / Prado</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">05</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 6. FORD MUSTANG -->
+    <div class="cslide" data-idx="5">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=85" alt="Ford Mustang" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">FORD MUSTANG</div><div class="cs-sub">🇺🇸 American Muscle · GT500 / Mach-E</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">06</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 7. ROLLS-ROYCE -->
+    <div class="cslide" data-idx="6">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=1000&q=85" alt="Rolls Royce" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">ROLLS-ROYCE</div><div class="cs-sub">🇬🇧 Ultra Luxury · Phantom / Ghost / Cullinan</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">07</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+    <!-- 8. FERRARI -->
+    <div class="cslide" data-idx="7">
+      <div class="cs-bg" style="background-image:url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1200&q=80')"></div>
+      <div class="cs-img-wrap">
+        <img class="cs-img" src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1000&q=85" alt="Ferrari" loading="lazy">
+        <div class="cs-glow"></div>
+      </div>
+      <div class="cs-info">
+        <div><div class="cs-name">FERRARI</div><div class="cs-sub">🇮🇹 Italian Supercar · F8 / SF90 / Roma</div></div>
+        <div class="cs-badge"><div class="cs-badge-num">08</div><div class="cs-badge-lbl">of 08</div></div>
+      </div>
+    </div>
+
+  </div><!-- /cslider -->
+
+  <!-- Slider controls -->
+  <div class="sl-ctrl">
+    <button class="sl-arr" id="slPrev">&#8592;</button>
+    <div class="sl-dots" id="slDots"></div>
+    <button class="sl-arr" id="slNext">&#8594;</button>
+  </div>
+
+  <!-- Thumbnail strip -->
+  <div class="thumb-strip" id="thumbStrip"></div>
+
+  <!-- Logo Marquee -->
+  <div class="lmarq-wrap rv">
+    <div class="lmarq" id="lmarq"></div>
+  </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+<div class="si2">
+  <div class="rv"><div class="slbl">What I Do</div><h2 class="sttl">My <span>Services</span></h2><div class="sline"></div></div>
+  <div class="srv-g">
+    <div class="sc rv"><span class="sc-ico">🎨</span><div class="sc-ttl">Full Vehicle Respray</div><div class="sc-desc">Complete paint job from primer to clear coat — showroom-quality finish on any vehicle including luxury and exotic cars.</div></div>
+    <div class="sc rv"><span class="sc-ico">🔬</span><div class="sc-ttl">Color Matching & Blending</div><div class="sc-desc">Precision color blending on adjacent panels for a seamless, invisible repair — factory-perfect results guaranteed.</div></div>
+    <div class="sc rv"><span class="sc-ico">🛡️</span><div class="sc-ttl">Peelable Paint (PPF)</div><div class="sc-desc">Specialist in removable protective film paint that preserves the original finish beneath while offering a fresh look.</div></div>
+    <div class="sc rv"><span class="sc-ico">🔧</span><div class="sc-ttl">Surface Preparation</div><div class="sc-desc">Expert sanding, masking and priming — the perfect base for every flawless finish, every single time.</div></div>
+    <div class="sc rv"><span class="sc-ico">✨</span><div class="sc-ttl">Defect Rectification</div><div class="sc-desc">Repairing scratches, dents, oxidation and paint defects with precision — restoring vehicles to factory condition.</div></div>
+    <div class="sc rv"><span class="sc-ico">💼</span><div class="sc-ttl">Cost Estimation</div><div class="sc-desc">Accurate labor and materials cost estimates — transparent, competitive and professional automotive paint quotations.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+<div class="si2">
+  <div class="rv"><div class="slbl">Get In Touch</div><h2 class="sttl">Contact <span>& Details</span></h2><div class="sline"></div></div>
+  <div class="ctg">
+    <div class="ctc rl">
+      <div class="ctttl">📞 Contact Info</div>
+      <div class="cti"><div class="ctico">📱</div><div><div class="ctk">Phone / WhatsApp</div><div class="ctv">+971 555 497 233</div></div></div>
+      <div class="cti"><div class="ctico">✉️</div><div><div class="ctk">Email</div><div class="ctv">nurainansari78678@gmail.com</div></div></div>
+      <div class="cti"><div class="ctico">📍</div><div><div class="ctk">Location</div><div class="ctv">Dubai, United Arab Emirates</div></div></div>
+      <div class="cti"><div class="ctico">🌍</div><div><div class="ctk">Languages</div><div class="ctv">Arabic · English · Hindi</div></div></div>
+      <div class="cti"><div class="ctico">💼</div><div><div class="ctk">Seeking</div><div class="ctv">Auto Painter / Senior Auto Painter</div></div></div>
+    </div>
+    <div class="ppc rr">
+      <div style="font-size:30px;margin-bottom:8px;">🇮🇳</div>
+      <div style="font-family:'Rajdhani';font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;">Republic of India · Passport</div>
+      <div class="cti"><div class="ctico">🔖</div><div><div class="ctk">Passport No.</div><div class="ctv" style="color:var(--gold);font-weight:700;">S7392532</div></div></div>
+      <div class="cti"><div class="ctico">📅</div><div><div class="ctk">Issue Date</div><div class="ctv">11 January 2019</div></div></div>
+      <div class="cti"><div class="ctico">⏳</div><div><div class="ctk">Expiry Date</div><div class="ctv">10 January 2029</div></div></div>
+      <div class="cti"><div class="ctico">🪪</div><div><div class="ctk">Visa Status</div><div class="ctv" style="color:var(--teal);">✅ Employment Visa — UAE</div></div></div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);color:#444;font-size:12px;font-style:italic;line-height:1.6;">
+        I hereby declare all above details are true to the best of my knowledge.
+        <br><br><strong style="color:var(--gold);font-family:'Bebas Neue';font-size:20px;letter-spacing:3px;">NURAIN ANSARI</strong>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="ftn">NURAIN ANSARI</div>
+  <div class="ftcp">Senior Auto Painter · Dubai UAE · <span>Available for Opportunities</span></div>
+  <div style="margin-top:12px;color:#1e1e1e;font-size:11px;">© 2025 Nurain Ansari. All Rights Reserved.</div>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),1100));
+
+/* ── MOBILE MENU ── */
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mm').classList.toggle('open'));
+function cMM(){ document.getElementById('mm').classList.remove('open'); }
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'), cdot=document.getElementById('cdot');
+if(cur){
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cdot.style.left=mx+'px'; cdot.style.top=my+'px'; });
+  (function animC(){ cx+=(mx-cx)*.12; cy+=(my-cy)*.12; cur.style.left=cx+'px'; cur.style.top=cy+'px'; requestAnimationFrame(animC); })();
+  document.querySelectorAll('a,button,.sc,.ebox,.sl-arr,.th').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.2)'; cur.style.borderColor='var(--teal)'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)'; cur.style.borderColor='var(--gold)'; });
+  });
+}
+
+/* ── PARTICLES ── */
+const cv=document.getElementById('pc'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function rsz(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
+rsz(); window.addEventListener('resize',rsz);
+class Pt{ constructor(){ this.r(); } r(){ this.x=Math.random()*W; this.y=Math.random()*H; this.s=Math.random()*1.6+.3; this.vx=(Math.random()-.5)*.35; this.vy=-(Math.random()*.45+.1); this.a=Math.random()*.4+.06; this.c=Math.random()>.5?'255,215,0':'0,201,177'; } u(){ this.x+=this.vx; this.y+=this.vy; if(this.y<-3||this.x<-3||this.x>W+3) this.r(); } d(){ ctx.save(); ctx.globalAlpha=this.a; ctx.fillStyle=`rgba(${this.c},1)`; ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
+for(let i=0;i<85;i++) pts.push(new Pt());
+(function animP(){ ctx.clearRect(0,0,W,H); pts.forEach(p=>{ p.u(); p.d(); }); requestAnimationFrame(animP); })();
+
+/* ── REVEAL ── */
+const rvEls=document.querySelectorAll('.rv,.rl,.rr');
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('v'); } }),{threshold:.08}).observe=function(el){ IntersectionObserver.prototype.observe.call(this,el); };
+const ro=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('v'); ro.unobserve(e.target); } }),{threshold:.08});
+rvEls.forEach(el=>ro.observe(el));
+
+/* ── SKILL BARS ── */
+const bfs=document.querySelectorAll('.bf');
+const bro=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ setTimeout(()=>e.target.style.width=e.target.dataset.w+'%',280); bro.unobserve(e.target); } }),{threshold:.3});
+bfs.forEach(b=>bro.observe(b));
+
+/* ── COUNT UP ── */
+const cus2=document.querySelectorAll('.cu');
+const cro=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const t=parseInt(e.target.dataset.t); let c=0; const st=Math.max(1,Math.ceil(t/60)); const tm=setInterval(()=>{ c+=st; if(c>=t){ c=t; clearInterval(tm); } e.target.textContent=c; },22); cro.unobserve(e.target); } }),{threshold:.5});
+cus2.forEach(c=>cro.observe(c));
+
+/* ── CAR SLIDER ── */
+const CARS=[
+  {name:'LAMBORGHINI',sub:'🇮🇹 Italian Supercar',img:'https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1000&q=85'},
+  {name:'AUDI',sub:'🇩🇪 German Luxury',img:'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1000&q=85'},
+  {name:'MERCEDES-BENZ',sub:'🇩🇪 German Luxury',img:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000&q=85'},
+  {name:'NISSAN',sub:'🇯🇵 Japanese Performance',img:'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=1000&q=85'},
+  {name:'LAND CRUISER',sub:'🇯🇵 Toyota SUV',img:'https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=1000&q=85'},
+  {name:'FORD MUSTANG',sub:'🇺🇸 American Muscle',img:'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=85'},
+  {name:'ROLLS-ROYCE',sub:'🇬🇧 Ultra Luxury',img:'https://images.unsplash.com/photo-1563720223185-11003d516935?w=1000&q=85'},
+  {name:'FERRARI',sub:'🇮🇹 Italian Supercar',img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1000&q=85'},
+];
+
+const slides=document.querySelectorAll('.cslide');
+const dotsW=document.getElementById('slDots');
+const thumbW=document.getElementById('thumbStrip');
+let curr=0,isAnim=false,auto;
+
+// Build dots
+slides.forEach((_,i)=>{ const d=document.createElement('div'); d.className='sdot'+(i===0?' a':''); d.addEventListener('click',()=>{ goTo(i); resetAuto(); }); dotsW.appendChild(d); });
+
+// Build thumbnails
+CARS.forEach((c,i)=>{
+  const th=document.createElement('div');
+  th.className='th'+(i===0?' a':'');
+  th.innerHTML=`<img src="${c.img}" alt="${c.name}" loading="lazy"><div class="th-lbl">${c.name.split(' ')[0]}</div>`;
+  th.addEventListener('click',()=>{ goTo(i); resetAuto(); });
+  thumbW.appendChild(th);
+});
+
+function goTo(n, dir='next'){
+  if(isAnim||n===curr) return;
+  isAnim=true;
+  const prev=curr; curr=n;
+  const cls=dir==='next'?'exit-l':'exit-r';
+  slides[prev].classList.remove('active'); slides[prev].classList.add(cls);
+  // Prep new slide
+  slides[curr].style.opacity='0';
+  slides[curr].style.transform=dir==='next'?'translateX(6%) scale(.97)':'translateX(-6%) scale(.97)';
+  slides[curr].classList.add('active');
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      slides[curr].style.opacity='1';
+      slides[curr].style.transform='scale(1)';
+    });
+  });
+  setTimeout(()=>{ slides[prev].classList.remove(cls); isAnim=false; },700);
+  // Update dots
+  document.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('a',i===curr));
+  // Update thumbs
+  document.querySelectorAll('.th').forEach((t,i)=>t.classList.toggle('a',i===curr));
+  // Scroll thumb into view
+  const ths=document.querySelectorAll('.th');
+  if(ths[curr]) ths[curr].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+document.getElementById('slNext').addEventListener('click',()=>{ goTo((curr+1)%slides.length,'next'); resetAuto(); });
+document.getElementById('slPrev').addEventListener('click',()=>{ goTo((curr-1+slides.length)%slides.length,'prev'); resetAuto(); });
+
+// Touch swipe
+let tx=0;
+const sl=document.getElementById('cslider');
+sl.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+sl.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40){ goTo(dx<0?(curr+1)%slides.length:(curr-1+slides.length)%slides.length,dx<0?'next':'prev'); resetAuto(); } },{passive:true});
+
+function resetAuto(){ clearInterval(auto); auto=setInterval(()=>goTo((curr+1)%slides.length,'next'),3800); }
+resetAuto();
+
+/* ── LOGO MARQUEE ── */
+const brands=['LAMBORGHINI','AUDI','MERCEDES-BENZ','NISSAN','LAND CRUISER','FORD MUSTANG','ROLLS-ROYCE','FERRARI','BMW','BENTLEY','PORSCHE','MASERATI','BUGATTI','ASTON MARTIN'];
+const lm=document.getElementById('lmarq');
+[...brands,...brands].forEach(b=>{ const d=document.createElement('div'); d.className='lmit'; d.innerHTML=`<span>${b}</span>`; lm.appendChild(d); });
+
+/* ── SERVICE TILT ── */
+document.querySelectorAll('.sc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{ const r=c.getBoundingClientRect(); const rx=((e.clientY-r.top-r.height/2)/r.height)*7; const ry=((e.clientX-r.left-r.width/2)/r.width)*-7; c.style.transform=`perspective(500px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`; });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{ document.querySelector('nav').style.background=scrollY>50?'rgba(3,3,3,.97)':'rgba(6,6,6,.9)'; });
+</script>
+</body>
+</html>
